@@ -1,7 +1,8 @@
 """Turn a result into a short summary, with Gemini or with a basic fallback.
 
-All the AI code is in this file. The AI only describes the result: the tests
-were already chosen from the graph.
+All the AI code is in this file. In the tool, the AI only describes the result:
+the tests were already chosen from the graph. The evaluation also asks Gemini to
+choose tests itself (choose_tests_prompt), to compare the two.
 """
 import json
 import os
@@ -50,11 +51,7 @@ def explain(result, language, settings=None, post=httpx.post):
     prompt = build_prompt(result, language)
     if (model, prompt) not in cache:
         try:
-            # The key goes in a header, so it never shows up in a web address or log.
-            response = post(URL, headers={"x-goog-api-key": key},
-                            json={"model": model, "input": prompt}, timeout=15)
-            response.raise_for_status()
-            text = reply_text(response.json())
+            text = ask_gemini(prompt, key, model, post)
         except httpx.HTTPStatusError as error:
             status = error.response.status_code
             return basic("the free limit is used up" if status == 429 else f"Gemini refused (HTTP {status})")
@@ -66,6 +63,24 @@ def explain(result, language, settings=None, post=httpx.post):
             del cache[next(iter(cache))]  # the oldest
         cache[(model, prompt)] = text
     return {"text": cache[(model, prompt)], "source": "gemini", "reason": None}
+
+
+def ask_gemini(prompt, key, model, post=httpx.post, timeout=15):
+    # The key goes in a header, so it never shows up in a web address or log.
+    response = post(URL, headers={"x-goog-api-key": key},
+                    json={"model": model, "input": prompt}, timeout=timeout)
+    response.raise_for_status()
+    return reply_text(response.json())
+
+
+def choose_tests_prompt(files, diff):
+    """The question for the evaluation. files is {path: code} of the whole project."""
+    code = "\n\n".join(f"=== {path} ===\n{text}" for path, text in files.items())
+    return ("Below are all the source files of a small Java project, including its JUnit tests, "
+            "and then a change to it as a Git diff that is not applied yet.\n"
+            "Choose every test that could fail after the change is applied.\n"
+            "Reply with only a JSON array of strings, each written as ClassName.methodName, "
+            "and nothing else.\n\n" + code + "\n\n=== The change ===\n" + diff)
 
 
 def build_prompt(result, language):
