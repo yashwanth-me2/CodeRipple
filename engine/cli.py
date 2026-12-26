@@ -17,7 +17,7 @@ def analyse(project, diff_text):
     # Tests are listed separately, and "<fields>" is not a real method.
     ordinary = {name for name, m in methods.items() if not m["test"] and not name.endswith(".<fields>")}
     return {
-        "changed": sorted(changed & ordinary),
+        "changed": sorted(name for name in changed if not name.endswith(".<fields>")),
         "affected": {name: chain(name, reached) for name in sorted(reached.keys() & ordinary - changed)},
         "tests": select_tests(classes, reached),
         "total_tests": sum(m["test"] for m in methods.values()),

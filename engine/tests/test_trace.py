@@ -41,7 +41,8 @@ BOTH = ["PriceTest.first", "PriceTest.second"]
 class TraceTest(unittest.TestCase):
     def selected_for(self, name, old, new):
         project = make_project(self, {"Price.java": PRICE, "PriceTest.java": PRICE_TEST})
-        return analyse(project, make_diff(name, old, new))["tests"]
+        self.result = analyse(project, make_diff(name, old, new))
+        return self.result["tests"]
 
     def test_queue_walks_to_callers_and_survives_a_loop(self):
         graph = nx.DiGraph([("a", "b"), ("b", "c"), ("c", "a"), ("x", "y")])
@@ -50,6 +51,7 @@ class TraceTest(unittest.TestCase):
     def test_edited_test_method_is_selected(self):
         new = PRICE_TEST.replace("check(2)", "check(3)")
         self.assertEqual(["PriceTest.second"], self.selected_for("PriceTest.java", PRICE_TEST, new))
+        self.assertEqual(["PriceTest.second"], self.result["changed"])
 
     def test_change_reaching_before_each_selects_the_whole_class(self):
         new = PRICE.replace("return 1", "return 2")
