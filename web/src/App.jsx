@@ -57,12 +57,12 @@ export default function App() {
       <button className="run" onClick={analyse} disabled={!diff.trim()}>Analyse</button>
 
       {error && <p className="message error" role="alert">{error}</p>}
-      {result && <Result result={result} />}
+      {result && <Result result={result} diff={diff} />}
     </main>
   )
 }
 
-function Result({ result }) {
+function Result({ result, diff }) {
   const { not_checked, uncovered, changed, affected, tests, total_tests, ripple } = result
   return (
     <>
@@ -76,6 +76,8 @@ function Result({ result }) {
           No test covers this change. Consider adding one. ({uncovered.join(', ')})
         </p>
       )}
+
+      <Explanation diff={diff} />
 
       <h2>2. The ripple</h2>
       {ripple.methods.length + ripple.test_classes.length > 0
@@ -91,6 +93,48 @@ function Result({ result }) {
       <h2>4. Tests to run ({tests.length} of {total_tests})</h2>
       <List items={tests} />
     </>
+  )
+}
+
+function Explanation({ diff }) {
+  const [language, setLanguage] = useState('en')
+  const [answer, setAnswer] = useState(null)
+  const [busy, setBusy] = useState(false)
+  const [failed, setFailed] = useState(false)
+
+  async function explain() {
+    setBusy(true)
+    setFailed(false)
+    try {
+      const response = await fetch('/api/explain', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ diff, language }),
+      })
+      if (!response.ok) throw new Error()
+      setAnswer({ ...(await response.json()), language })
+    } catch {
+      setFailed(true)
+    }
+    setBusy(false)
+  }
+
+  return (
+    <section className="explanation">
+      <select value={language} disabled={busy} aria-label="Language of the explanation"
+        onChange={(event) => { setLanguage(event.target.value); setAnswer(null) }}>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+      </select>
+      <button onClick={explain} disabled={busy}>{busy ? 'Explaining…' : 'Explain'}</button>
+      {failed && <p className="message error" role="alert">Could not get an explanation.</p>}
+      {answer && (
+        <div className="message" aria-live="polite">
+          <small>{answer.source === 'gemini' ? 'Written by Gemini' : 'Basic summary (no AI)'}</small>
+          <p lang={answer.language}>{answer.text}</p>
+        </div>
+      )}
+    </section>
   )
 }
 
