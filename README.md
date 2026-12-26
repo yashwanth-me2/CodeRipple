@@ -76,6 +76,30 @@ For summaries written by Gemini, copy `.env.example` to `.env` and put your key 
 - If the free limit runs out or the call fails, the basic summary is shown.
 - AI text can be wrong. The lists under it are the real result.
 
+## How well does it work?
+`evaluation/run.py` puts 21 small bugs into the demo app, one at a time, using fixed rules, and runs every test. It then checks which failing tests each method had picked:
+
+| Method | Bugs caught | Failing tests found | Tests skipped |
+|---|---|---|---|
+| CodeRipple | 21 of 21 | 72 of 72 | 56.0% |
+| Name rule | 21 of 21 | 34 of 72 | 82.5% |
+| Gemini | 21 of 21 | 65 of 72 | 81.6% |
+| Run all tests | 21 of 21 | 72 of 72 | 0.0% |
+
+CodeRipple found every failing test, but it picked many tests that did not fail: Gemini skipped more tests and missed some. The demo app is tiny, so these numbers may not hold for a large system. [Full results](evaluation/results.md).
+
+To run it again (needs Maven; saved Gemini answers are reused):
+
+```bash
+.venv/bin/python -m evaluation.run
+```
+
+To check four of the limits below (reflection, interfaces, a constant used by another class and method references) on small examples:
+
+```bash
+.venv/bin/python -m evaluation.limits
+```
+
 ## What it misses
 - Calls made through reflection.
 - Interfaces and inheritance.
