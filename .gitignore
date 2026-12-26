@@ -6,3 +6,4 @@ PRIVATE_NOTES.md
 __pycache__/
 node_modules/
 web/dist/
+PROJECT_BRIEF.md

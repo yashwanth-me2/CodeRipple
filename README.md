@@ -111,4 +111,3 @@ To check four of the limits below (reflection, interfaces, a constant used by an
 - Nested classes, records and enums.
 - Only tests marked `@Test` are found.
 
-The plan for the whole project is in [PROJECT_BRIEF.md](PROJECT_BRIEF.md).
