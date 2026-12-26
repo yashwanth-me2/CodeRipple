@@ -1,0 +1,120 @@
+:root {
+  color-scheme: light dark;
+  --line: #8888;
+  --accent: #2563eb;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  margin: 0;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin-top: 2rem;
+}
+
+button {
+  font: inherit;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+
+button.chosen {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+button.run {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0.75rem 0;
+  font: 13px ui-monospace, monospace;
+}
+
+li,
+.message {
+  overflow-wrap: anywhere;
+}
+
+.message {
+  padding: 0.6rem 0.9rem;
+  border: 1px solid;
+  border-radius: 8px;
+}
+
+.error {
+  border-color: #dc2626;
+}
+
+.warning {
+  border-color: #d97706;
+}
+
+/* On a narrow screen the picture scrolls sideways, so its text stays readable. */
+.picture {
+  overflow-x: auto;
+}
+
+.picture text {
+  font: 12px ui-monospace, monospace;
+  fill: currentColor;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.picture rect {
+  stroke-width: 1.5;
+}
+
+.changed rect {
+  fill: #dc262622;
+  stroke: #dc2626;
+}
+
+.affected rect {
+  fill: #d9770622;
+  stroke: #d97706;
+}
+
+.test rect {
+  fill: #16a34a22;
+  stroke: #16a34a;
+}
+
+.arrow {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.head {
+  fill: var(--line);
+}

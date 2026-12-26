@@ -4,3 +4,5 @@ target/
 PRIVATE_NOTES.md
 .venv/
 __pycache__/
+node_modules/
+web/dist/

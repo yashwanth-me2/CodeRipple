@@ -1,0 +1,100 @@
+import { useEffect, useState } from 'react'
+import Ripple from './Ripple.jsx'
+
+export default function App() {
+  const [samples, setSamples] = useState([])
+  const [diff, setDiff] = useState('')
+  const [result, setResult] = useState(null)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    fetch('/api/samples')
+      .then((response) => response.json())
+      .then(setSamples)
+      .catch(() => setError('Could not reach the server.'))
+  }, [])
+
+  // An old result must not stay next to different text.
+  function change(text) {
+    setDiff(text)
+    setResult(null)
+    setError('')
+  }
+
+  async function analyse() {
+    setResult(null)
+    setError('')
+    try {
+      const response = await fetch('/api/analyse', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ diff }),
+      })
+      const body = await response.json()
+      if (response.ok) setResult(body)
+      else setError(body.detail)
+    } catch {
+      setError('Could not reach the server.')
+    }
+  }
+
+  return (
+    <main>
+      <h1>CodeRipple</h1>
+      <p>See what a code change could break in a small Java shop app, and which tests to run.</p>
+
+      <h2>1. Choose or paste a change</h2>
+      <div className="samples">
+        {samples.map((sample) => (
+          <button key={sample.name} className={diff === sample.diff ? 'chosen' : ''}
+            onClick={() => change(sample.diff)}>
+            {sample.name}
+          </button>
+        ))}
+      </div>
+      <textarea value={diff} onChange={(event) => change(event.target.value)} rows="12"
+        spellCheck="false" aria-label="Git diff" placeholder="Paste a Git diff here" />
+      <button className="run" onClick={analyse} disabled={!diff.trim()}>Analyse</button>
+
+      {error && <p className="message error" role="alert">{error}</p>}
+      {result && <Result result={result} />}
+    </main>
+  )
+}
+
+function Result({ result }) {
+  const { not_checked, uncovered, changed, affected, tests, total_tests, ripple } = result
+  return (
+    <>
+      {not_checked.length > 0 && (
+        <p className="message warning">
+          Not checked, because these files are not in the demo app: {not_checked.join(', ')}
+        </p>
+      )}
+      {uncovered.length > 0 && (
+        <p className="message warning">
+          No test covers this change. Consider adding one. ({uncovered.join(', ')})
+        </p>
+      )}
+
+      <h2>2. The ripple</h2>
+      {ripple.methods.length + ripple.test_classes.length > 0
+        ? <Ripple ripple={ripple} />
+        : <p>Nothing to show.</p>}
+
+      <h2>3. Affected code</h2>
+      <h3>Changed</h3>
+      <List items={changed} />
+      <h3>Affected (who calls what)</h3>
+      <List items={Object.values(affected).map((path) => path.join(' → '))} />
+
+      <h2>4. Tests to run ({tests.length} of {total_tests})</h2>
+      <List items={tests} />
+    </>
+  )
+}
+
+function List({ items }) {
+  if (items.length === 0) return <p>None</p>
+  return <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
+}
