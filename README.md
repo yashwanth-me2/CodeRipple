@@ -15,7 +15,7 @@ mvn -f demo-app/pom.xml test
 ```
 
 ## Run CodeRipple
-You need Python 3.12. Set it up once:
+You need Python 3.12. Set it up once. If `python3.12` is not found on a Mac with Homebrew, use `/opt/homebrew/opt/python@3.12/bin/python3.12` in the first command.
 
 ```bash
 python3.12 -m venv .venv
@@ -43,7 +43,8 @@ To run CodeRipple's own tests:
 - Calls made through reflection.
 - Interfaces and inheritance.
 - Overloaded methods are treated as one.
-- Brand-new files in a diff.
+- Brand-new files in a diff (it warns that they were not checked).
+- Two classes with the same name in different packages: only one is read.
 - A constant used directly by another class.
 - Method references, such as `Cart::subtotal`.
 - Nested classes, records and enums.
