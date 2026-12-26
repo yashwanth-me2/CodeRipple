@@ -5,7 +5,7 @@ One small change can ripple through the whole code. CodeRipple shows where it go
 It takes a code change in a Java project and shows what the change could break.
 
 ## Status
-Early work. There is a demo app to analyse (a small shop that prices an order), a command-line tool, and a web page that draws how a change spreads. There is no AI explanation yet.
+Early work. There is a demo app to analyse (a small shop that prices an order), a command-line tool, a web page that draws how a change spreads, and a short explanation in English or Japanese.
 
 ## Run the demo app's tests
 You need Java 21 or newer, and Maven.
@@ -65,6 +65,16 @@ To run the tests for the engine and API (after installing both), and for the pag
 ```bash
 npm --prefix web test
 ```
+
+## Explanations (optional)
+The web page has an **Explain** button, and the command line has `--explain en` or `--explain ja`. Without any setup you get a basic summary.
+
+For summaries written by Gemini, copy `.env.example` to `.env` and put your key from [Google AI Studio](https://aistudio.google.com/apikey) after `AI_API_KEY=`. Git ignores `.env`.
+
+- The AI only describes the result. The tests are always chosen from the graph.
+- Only method and test names and their counts are sent, never the diff you pasted. On the free tier Google may use what is sent to improve its products, so think before using this on private code.
+- If the free limit runs out or the call fails, the basic summary is shown.
+- AI text can be wrong. The lists under it are the real result.
 
 ## What it misses
 - Calls made through reflection.
