@@ -48,6 +48,18 @@ class TraceTest(unittest.TestCase):
         graph = nx.DiGraph([("a", "b"), ("b", "c"), ("c", "a"), ("x", "y")])
         self.assertEqual({"c": None, "b": "c", "a": "b"}, trace(graph, {"c"}))
 
+    def test_changed_code_without_a_test_is_reported(self):
+        unused = PRICE.replace("    int get()", "    int unused() {\n        return 0;\n    }\n\n    int get()")
+        project = make_project(self, {"Price.java": unused, "PriceTest.java": PRICE_TEST})
+        diff = make_diff("Price.java", unused, unused.replace("return 0", "return 9"))
+        self.assertEqual(["Price.unused"], analyse(project, diff)["uncovered"])
+
+    def test_picture_links_changed_code_to_the_test_class(self):
+        self.selected_for("Price.java", PRICE, PRICE.replace("return 1", "return 2"))
+        self.assertEqual([], self.result["uncovered"])
+        self.assertEqual([{"name": "PriceTest", "count": 2}], self.result["ripple"]["test_classes"])
+        self.assertEqual([("Price.get", "PriceTest")], self.result["ripple"]["arrows"])
+
     def test_edited_test_method_is_selected(self):
         new = PRICE_TEST.replace("check(2)", "check(3)")
         self.assertEqual(["PriceTest.second"], self.selected_for("PriceTest.java", PRICE_TEST, new))

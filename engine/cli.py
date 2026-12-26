@@ -12,16 +12,52 @@ from engine.trace import select_tests, trace
 def analyse(project, diff_text):
     classes = parse_project(project)
     changed = changed_methods(diff_text, classes, project)
-    reached = trace(build_graph(classes), changed)
+    graph = build_graph(classes)
+    reached = trace(graph, changed)
     methods = {m["name"]: m for c in classes.values() for m in c["methods"]}
     # Tests are listed separately, and "<fields>" is not a real method.
     ordinary = {name for name, m in methods.items() if not m["test"] and not name.endswith(".<fields>")}
+    tests = select_tests(classes, reached)
     return {
         "not_checked": files_not_checked(diff_text, classes),
         "changed": sorted(name for name in changed if not name.endswith(".<fields>")),
         "affected": {name: chain(name, reached) for name in sorted(reached.keys() & ordinary - changed)},
-        "tests": select_tests(classes, reached),
+        "tests": tests,
         "total_tests": sum(m["test"] for m in methods.values()),
+        "uncovered": uncovered(classes, graph, changed),
+        "ripple": ripple(classes, reached, tests),
+    }
+
+
+def production_classes(classes):
+    """The classes that are not test classes."""
+    return [c for c in classes.values() if not any(m["test"] for m in c["methods"])]
+
+
+def uncovered(classes, graph, changed):
+    """Changed methods that no test reaches."""
+    return sorted(m["name"] for c in production_classes(classes) for m in c["methods"]
+                  if m["name"] in changed and not select_tests(classes, trace(graph, {m["name"]})))
+
+
+def ripple(classes, reached, tests):
+    """What the picture shows. Arrows run the way a change spreads: called -> caller."""
+    steps = {m["name"]: len(chain(m["name"], reached)) - 1
+             for c in production_classes(classes) for m in c["methods"] if m["name"] in reached}
+    arrows = {(called, m["name"]) for c in production_classes(classes) for m in c["methods"]
+              if m["name"] in steps for called in m["calls"] if called in steps}
+    test_classes = []
+    for cls in classes.values():
+        count = sum(name.startswith(cls["name"] + ".") for name in tests)
+        if count:
+            test_classes.append({"name": cls["name"], "count": count})
+            # A test may get there through its setup or a helper, so look at the whole class.
+            arrows |= {(called, cls["name"]) for m in cls["methods"] if m["name"] in reached
+                       for called in m["calls"] if called in steps}
+    return {
+        "methods": [{"name": name, "step": step} for name, step in sorted(steps.items())],
+        "test_classes": test_classes,
+        "arrows": sorted(arrows),
     }
 
 
@@ -38,6 +74,10 @@ def report(result):
     if result["not_checked"]:
         lines += ["WARNING: these files were not checked, because they are not in this project:"]
         lines += [f"  {path}" for path in result["not_checked"]]
+        lines += [""]
+    if result["uncovered"]:
+        lines += ["No test covers this change. Consider adding one."]
+        lines += [f"  {name}" for name in result["uncovered"]]
         lines += [""]
     lines += ["Changed methods:"]
     lines += [f"  {name}" for name in result["changed"]] or ["  none"]
