@@ -73,8 +73,8 @@ def build_prompt(result, language):
     facts = {
         "methods_that_were_edited": result["changed"],
         "call_chains_that_could_behave_differently": [" calls ".join(p) for p in result["affected"].values()],
-        "how_many_tests_to_run_per_test_class": tests_per_class(result["tests"]),
-        "tests_to_run": f"{len(result['tests'])} of the {result['total_tests']} in the project",
+        "recommended_tests_per_test_class": tests_per_class(result["tests"]),
+        "recommendation": f"run {len(result['tests'])} of the {result['total_tests']} in the project",
     }
     # Left out when empty, so that there is nothing to misread.
     if result["uncovered"]:
@@ -83,8 +83,8 @@ def build_prompt(result, language):
         facts["warning"] = "some files in the change were not analysed"
     return (f"Explain this code change analysis in {LANGUAGES[language]}, in 3 to 4 short, simple "
             "sentences: what could be affected, and how many tests to run from which classes. "
-            "No test has been run yet. Base every statement on these facts alone, and describe "
-            "them without adding advice. Plain text, no Markdown.\n\n" + json.dumps(facts))
+            "Base every statement on these facts alone, and add nothing to them. "
+            "Plain text, no Markdown.\n\n" + json.dumps(facts))
 
 
 def tests_per_class(tests):
