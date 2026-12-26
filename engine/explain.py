@@ -5,6 +5,7 @@ were already chosen from the graph.
 """
 import json
 import os
+from collections import Counter
 from pathlib import Path
 
 import httpx
@@ -70,17 +71,24 @@ def explain(result, language, settings=None, post=httpx.post):
 def build_prompt(result, language):
     # Only names found in the project's own code are sent, never the diff's text.
     facts = {
-        "changed_methods": result["changed"],
-        "affected_call_chains": [" calls ".join(path) for path in result["affected"].values()],
-        "tests_to_run": result["tests"],
-        "total_tests": result["total_tests"],
-        "changed_methods_without_a_test": result["uncovered"],
-        "some_files_were_not_checked": bool(result["not_checked"]),
+        "methods_that_were_edited": result["changed"],
+        "call_chains_that_could_behave_differently": [" calls ".join(p) for p in result["affected"].values()],
+        "how_many_tests_to_run_per_test_class": tests_per_class(result["tests"]),
+        "tests_to_run": f"{len(result['tests'])} of the {result['total_tests']} in the project",
     }
+    # Left out when empty, so that there is nothing to misread.
+    if result["uncovered"]:
+        facts["edited_methods_that_no_test_reaches"] = result["uncovered"]
+    if result["not_checked"]:
+        facts["warning"] = "some files in the change were not analysed"
     return (f"Explain this code change analysis in {LANGUAGES[language]}, in 3 to 4 short, simple "
-            "sentences: what could be affected and which tests to run. Base every statement on these "
-            "facts alone, and describe them without adding advice. Plain text, no Markdown.\n\n"
-            + json.dumps(facts))
+            "sentences: what could be affected, and how many tests to run from which classes. "
+            "No test has been run yet. Base every statement on these facts alone, and describe "
+            "them without adding advice. Plain text, no Markdown.\n\n" + json.dumps(facts))
+
+
+def tests_per_class(tests):
+    return dict(Counter(name.split(".")[0] for name in tests))
 
 
 def reply_text(body):
@@ -91,7 +99,7 @@ def reply_text(body):
 
 def basic_summary(result, language):
     changed, affected = result["changed"], list(result["affected"])
-    classes = sorted({name.split(".")[0] for name in result["tests"]})
+    classes = sorted(tests_per_class(result["tests"]))
     count, total, uncovered = len(result["tests"]), result["total_tests"], result["uncovered"]
     if language == "ja":
         join = "、".join
