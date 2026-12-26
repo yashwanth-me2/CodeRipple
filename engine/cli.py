@@ -3,7 +3,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from engine.diff import changed_methods
+from engine.diff import changed_methods, files_not_checked
 from engine.graph import build_graph
 from engine.parse import parse_project
 from engine.trace import select_tests, trace
@@ -17,6 +17,7 @@ def analyse(project, diff_text):
     # Tests are listed separately, and "<fields>" is not a real method.
     ordinary = {name for name, m in methods.items() if not m["test"] and not name.endswith(".<fields>")}
     return {
+        "not_checked": files_not_checked(diff_text, classes),
         "changed": sorted(name for name in changed if not name.endswith(".<fields>")),
         "affected": {name: chain(name, reached) for name in sorted(reached.keys() & ordinary - changed)},
         "tests": select_tests(classes, reached),
@@ -33,7 +34,12 @@ def chain(name, reached):
 
 
 def report(result):
-    lines = ["Changed methods:"]
+    lines = []
+    if result["not_checked"]:
+        lines += ["WARNING: these files were not checked, because they are not in this project:"]
+        lines += [f"  {path}" for path in result["not_checked"]]
+        lines += [""]
+    lines += ["Changed methods:"]
     lines += [f"  {name}" for name in result["changed"]] or ["  none"]
     lines += ["", "Affected methods (who calls what):"]
     lines += [f"  {' -> '.join(path)}" for path in result["affected"].values()] or ["  none"]

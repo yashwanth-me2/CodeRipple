@@ -11,9 +11,9 @@ HUNK_HEADER = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+\d+(?:,(\d+))? @@")
 def changed_methods(diff_text, classes, root):
     changed = set()
     for path, hunks in read_diff(diff_text).items():
-        in_file = [c for c in classes.values() if path == c["file"] or path.endswith("/" + c["file"])]
+        in_file = classes_in(path, classes)
         if not in_file:
-            continue  # not a Java file of this project, or a brand-new file
+            continue  # reported by files_not_checked
         code = Path(root, in_file[0]["file"]).read_text().splitlines()
         for start, lines in hunks:
             for kind, number in changed_lines(start, lines, code, path):
@@ -22,13 +22,25 @@ def changed_methods(diff_text, classes, root):
     return changed
 
 
+def files_not_checked(diff_text, classes):
+    """Files in the diff that are not in the project, so their changes are not traced."""
+    return [path for path in read_diff(diff_text) if not classes_in(path, classes)]
+
+
+def classes_in(path, classes):
+    # The diff's paths may start above the project folder, e.g. "demo-app/src/...".
+    return [c for c in classes.values() if path == c["file"] or path.endswith("/" + c["file"])]
+
+
 def read_diff(diff_text):
-    """Return {old file path: [(first old line, lines of the hunk)]}."""
+    """Return {file path: [(first old line, lines of the hunk)]}."""
     files, path, found_hunk = {}, None, False
     lines = iter(diff_text.splitlines())
     for line in lines:
         if line.startswith("--- "):
             path = line[4:].split("\t")[0].removeprefix("a/")
+        elif line.startswith("+++ ") and path == "/dev/null":  # a brand-new file
+            path = line[4:].split("\t")[0].removeprefix("b/")
         header = HUNK_HEADER.match(line)
         if not header or path is None:
             continue

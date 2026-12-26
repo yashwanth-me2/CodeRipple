@@ -1,6 +1,6 @@
 import unittest
 
-from engine.diff import changed_methods
+from engine.diff import changed_methods, files_not_checked
 from engine.parse import parse_project
 from engine.tests.helpers import make_diff, make_project
 
@@ -43,6 +43,14 @@ class DiffTest(unittest.TestCase):
         diff = make_diff("Tax.java", CODE, CODE.replace("= 10;", "= 8;"))
         with self.assertRaises(ValueError):
             changed_methods(diff, parse_project(project), project)
+
+    def test_files_outside_the_project_are_reported(self):
+        project = make_project(self, {"Tax.java": CODE})
+        classes = parse_project(project)
+        other = make_diff("Other.java", "a\n", "b\n")
+        new_file = "--- /dev/null\n+++ b/src/New.java\n@@ -0,0 +1 @@\n+class New {}\n"
+        self.assertEqual(["src/Other.java", "src/New.java"], files_not_checked(other + new_file, classes))
+        self.assertEqual([], files_not_checked(make_diff("Tax.java", CODE, CODE + "\n"), classes))
 
     def test_text_that_is_not_a_diff_is_rejected(self):
         with self.assertRaises(ValueError):
