@@ -10,7 +10,7 @@ def make_project(test_case, files):
     test_case.addCleanup(folder.cleanup)
     for name, code in files.items():
         path = Path(folder.name, "src", name)
-        path.parent.mkdir(exist_ok=True)
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(code)
     return folder.name
 
