@@ -78,8 +78,9 @@ def build_prompt(result, language):
         "some_files_were_not_checked": bool(result["not_checked"]),
     }
     return (f"Explain this code change analysis in {LANGUAGES[language]}, in 3 to 4 short, simple "
-            "sentences: what could be affected and which tests to run. Use only these facts. "
-            "Do not suggest other tests. Plain text, no Markdown.\n\n" + json.dumps(facts))
+            "sentences: what could be affected and which tests to run. Base every statement on these "
+            "facts alone, and describe them without adding advice. Plain text, no Markdown.\n\n"
+            + json.dumps(facts))
 
 
 def reply_text(body):
