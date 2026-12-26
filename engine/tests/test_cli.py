@@ -1,4 +1,5 @@
 """End to end: the sample change on the real demo app."""
+import os
 import subprocess
 import sys
 import unittest
@@ -23,6 +24,12 @@ class SampleTest(unittest.TestCase):
                              cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(0, run.returncode, run.stderr)
         self.assertIn("Tests to run (10 of 21):", run.stdout)
+
+    def test_explain_without_a_key_prints_the_basic_summary(self):
+        run = subprocess.run([sys.executable, "-m", "engine.cli", "demo-app", str(SAMPLE), "--explain", "en"],
+                             cwd=ROOT, capture_output=True, text=True, env={**os.environ, "AI_API_KEY": ""})
+        self.assertEqual(0, run.returncode, run.stderr)
+        self.assertIn("Basic summary (no AI: no API key):", run.stdout)
 
 
 if __name__ == "__main__":

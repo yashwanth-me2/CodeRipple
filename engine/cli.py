@@ -1,9 +1,10 @@
-"""Command-line tool: python -m engine.cli <java project> <diff file>"""
+"""Command-line tool: python -m engine.cli <java project> <diff file> [--explain en|ja]"""
 import argparse
 import sys
 from pathlib import Path
 
 from engine.diff import changed_methods, files_not_checked
+from engine.explain import LANGUAGES, explain
 from engine.graph import build_graph
 from engine.parse import parse_project
 from engine.trace import select_tests, trace
@@ -93,13 +94,20 @@ def main():
                                      description="Show what a change could break and which tests to run.")
     parser.add_argument("project", help="folder of the Java project (the one with src/)")
     parser.add_argument("diff", help="file holding a Git diff that is not applied yet")
+    parser.add_argument("--explain", choices=LANGUAGES, help="add a short summary in English or Japanese")
     args = parser.parse_args()
     if not Path(args.project, "src").is_dir():
         sys.exit(f"Error: no src/ folder in {args.project}")
     try:
-        print(report(analyse(args.project, Path(args.diff).read_text())))
+        result = analyse(args.project, Path(args.diff).read_text())
     except (OSError, ValueError) as error:
         sys.exit(f"Error: {error}")
+    print(report(result))
+    if args.explain:
+        answer = explain(result, args.explain)
+        label = ("Written by Gemini" if answer["source"] == "gemini"
+                 else f"Basic summary (no AI: {answer['reason']})")
+        print(f"\n{label}:\n{answer['text']}")
 
 
 if __name__ == "__main__":
