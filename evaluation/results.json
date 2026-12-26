@@ -1,0 +1,1388 @@
+{
+ "total_tests": 21,
+ "gemini": [
+  "gemini-3.5-flash-lite on 2026-12-26"
+ ],
+ "bugs_made": 21,
+ "bugs_used": 21,
+ "scores": {
+  "CodeRipple": {
+   "caught": 21,
+   "bugs": 21,
+   "found": 72,
+   "failed": 72,
+   "skipped_percent": 56.0
+  },
+  "Name rule": {
+   "caught": 21,
+   "bugs": 21,
+   "found": 34,
+   "failed": 72,
+   "skipped_percent": 82.5
+  },
+  "Gemini": {
+   "caught": 21,
+   "bugs": 21,
+   "found": 65,
+   "failed": 72,
+   "skipped_percent": 81.6
+  },
+  "Run all tests": {
+   "caught": 21,
+   "bugs": 21,
+   "found": 72,
+   "failed": 72,
+   "skipped_percent": 0.0
+  }
+ },
+ "bugs": [
+  {
+   "id": 1,
+   "rule": "delete a method call",
+   "class": "Cart",
+   "file": "src/main/java/shop/Cart.java",
+   "line": 10,
+   "before": "products.add(product);",
+   "after": "",
+   "status": "ran",
+   "failed": [
+    "CartTest.cartWithAProductIsNotEmpty",
+    "CartTest.subtotalAddsAllPrices",
+    "OrderServiceTest.largeOrderGetsADiscount",
+    "OrderServiceTest.orderTotalIncludesTaxAndShipping"
+   ],
+   "picked": {
+    "CodeRipple": [
+     "CartTest.cartWithAProductIsNotEmpty",
+     "CartTest.subtotalAddsAllPrices",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping"
+    ],
+    "Name rule": [
+     "CartTest.cartWithAProductIsNotEmpty",
+     "CartTest.newCartIsEmpty",
+     "CartTest.subtotalAddsAllPrices"
+    ],
+    "Gemini": [
+     "CartTest.cartWithAProductIsNotEmpty",
+     "CartTest.subtotalAddsAllPrices",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping"
+    ],
+    "Run all tests": [
+     "CartTest.cartWithAProductIsNotEmpty",
+     "CartTest.newCartIsEmpty",
+     "CartTest.subtotalAddsAllPrices",
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit",
+     "ShippingServiceTest.smallOrderPaysShipping",
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.noTaxOnZero",
+     "TaxServiceTest.taxIsTenPercent"
+    ]
+   },
+   "invented": []
+  },
+  {
+   "id": 2,
+   "rule": "add 1 to a number",
+   "class": "Cart",
+   "file": "src/main/java/shop/Cart.java",
+   "line": 18,
+   "before": "int sum = 0;",
+   "after": "int sum = 1;",
+   "status": "ran",
+   "failed": [
+    "CartTest.subtotalAddsAllPrices",
+    "OrderServiceTest.orderTotalIncludesTaxAndShipping"
+   ],
+   "picked": {
+    "CodeRipple": [
+     "CartTest.subtotalAddsAllPrices",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping"
+    ],
+    "Name rule": [
+     "CartTest.cartWithAProductIsNotEmpty",
+     "CartTest.newCartIsEmpty",
+     "CartTest.subtotalAddsAllPrices"
+    ],
+    "Gemini": [
+     "CartTest.subtotalAddsAllPrices",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping"
+    ],
+    "Run all tests": [
+     "CartTest.cartWithAProductIsNotEmpty",
+     "CartTest.newCartIsEmpty",
+     "CartTest.subtotalAddsAllPrices",
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit",
+     "ShippingServiceTest.smallOrderPaysShipping",
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.noTaxOnZero",
+     "TaxServiceTest.taxIsTenPercent"
+    ]
+   },
+   "invented": []
+  },
+  {
+   "id": 3,
+   "rule": "swap operator",
+   "class": "Cart",
+   "file": "src/main/java/shop/Cart.java",
+   "line": 20,
+   "before": "sum += product.getPrice();",
+   "after": "sum -= product.getPrice();",
+   "status": "ran",
+   "failed": [
+    "CartTest.subtotalAddsAllPrices",
+    "OrderServiceTest.largeOrderGetsADiscount",
+    "OrderServiceTest.orderTotalIncludesTaxAndShipping"
+   ],
+   "picked": {
+    "CodeRipple": [
+     "CartTest.subtotalAddsAllPrices",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping"
+    ],
+    "Name rule": [
+     "CartTest.cartWithAProductIsNotEmpty",
+     "CartTest.newCartIsEmpty",
+     "CartTest.subtotalAddsAllPrices"
+    ],
+    "Gemini": [
+     "CartTest.subtotalAddsAllPrices",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping"
+    ],
+    "Run all tests": [
+     "CartTest.cartWithAProductIsNotEmpty",
+     "CartTest.newCartIsEmpty",
+     "CartTest.subtotalAddsAllPrices",
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit",
+     "ShippingServiceTest.smallOrderPaysShipping",
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.noTaxOnZero",
+     "TaxServiceTest.taxIsTenPercent"
+    ]
+   },
+   "invented": []
+  },
+  {
+   "id": 4,
+   "rule": "add 1 to a number",
+   "class": "DiscountService",
+   "file": "src/main/java/shop/DiscountService.java",
+   "line": 4,
+   "before": "private static final int LARGE_ORDER = 10000;",
+   "after": "private static final int LARGE_ORDER = 10001;",
+   "status": "ran",
+   "failed": [
+    "DiscountServiceTest.discountStartsAtTheLimit"
+   ],
+   "picked": {
+    "CodeRipple": [
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping"
+    ],
+    "Name rule": [
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit"
+    ],
+    "Gemini": [
+     "DiscountServiceTest.discountStartsAtTheLimit"
+    ],
+    "Run all tests": [
+     "CartTest.cartWithAProductIsNotEmpty",
+     "CartTest.newCartIsEmpty",
+     "CartTest.subtotalAddsAllPrices",
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit",
+     "ShippingServiceTest.smallOrderPaysShipping",
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.noTaxOnZero",
+     "TaxServiceTest.taxIsTenPercent"
+    ]
+   },
+   "invented": []
+  },
+  {
+   "id": 5,
+   "rule": "add 1 to a number",
+   "class": "DiscountService",
+   "file": "src/main/java/shop/DiscountService.java",
+   "line": 5,
+   "before": "private static final int PERCENT = 10;",
+   "after": "private static final int PERCENT = 11;",
+   "status": "ran",
+   "failed": [
+    "DiscountServiceTest.discountIsTenPercent",
+    "DiscountServiceTest.discountStartsAtTheLimit",
+    "OrderServiceTest.largeOrderGetsADiscount",
+    "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax"
+   ],
+   "picked": {
+    "CodeRipple": [
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping"
+    ],
+    "Name rule": [
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit"
+    ],
+    "Gemini": [
+     "DiscountServiceTest.discountIsTenPercent",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax"
+    ],
+    "Run all tests": [
+     "CartTest.cartWithAProductIsNotEmpty",
+     "CartTest.newCartIsEmpty",
+     "CartTest.subtotalAddsAllPrices",
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit",
+     "ShippingServiceTest.smallOrderPaysShipping",
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.noTaxOnZero",
+     "TaxServiceTest.taxIsTenPercent"
+    ]
+   },
+   "invented": []
+  },
+  {
+   "id": 6,
+   "rule": "swap operator",
+   "class": "DiscountService",
+   "file": "src/main/java/shop/DiscountService.java",
+   "line": 8,
+   "before": "if (subtotal >= LARGE_ORDER) {",
+   "after": "if (subtotal > LARGE_ORDER) {",
+   "status": "ran",
+   "failed": [
+    "DiscountServiceTest.discountStartsAtTheLimit"
+   ],
+   "picked": {
+    "CodeRipple": [
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping"
+    ],
+    "Name rule": [
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit"
+    ],
+    "Gemini": [
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "OrderServiceTest.largeOrderGetsADiscount"
+    ],
+    "Run all tests": [
+     "CartTest.cartWithAProductIsNotEmpty",
+     "CartTest.newCartIsEmpty",
+     "CartTest.subtotalAddsAllPrices",
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit",
+     "ShippingServiceTest.smallOrderPaysShipping",
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.noTaxOnZero",
+     "TaxServiceTest.taxIsTenPercent"
+    ]
+   },
+   "invented": []
+  },
+  {
+   "id": 7,
+   "rule": "swap operator",
+   "class": "DiscountService",
+   "file": "src/main/java/shop/DiscountService.java",
+   "line": 9,
+   "before": "return subtotal * PERCENT / 100;",
+   "after": "return subtotal * PERCENT * 100;",
+   "status": "ran",
+   "failed": [
+    "DiscountServiceTest.discountIsTenPercent",
+    "DiscountServiceTest.discountStartsAtTheLimit",
+    "OrderServiceTest.largeOrderGetsADiscount",
+    "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax"
+   ],
+   "picked": {
+    "CodeRipple": [
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping"
+    ],
+    "Name rule": [
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit"
+    ],
+    "Gemini": [
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax"
+    ],
+    "Run all tests": [
+     "CartTest.cartWithAProductIsNotEmpty",
+     "CartTest.newCartIsEmpty",
+     "CartTest.subtotalAddsAllPrices",
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit",
+     "ShippingServiceTest.smallOrderPaysShipping",
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.noTaxOnZero",
+     "TaxServiceTest.taxIsTenPercent"
+    ]
+   },
+   "invented": []
+  },
+  {
+   "id": 8,
+   "rule": "swap operator",
+   "class": "DiscountService",
+   "file": "src/main/java/shop/DiscountService.java",
+   "line": 9,
+   "before": "return subtotal * PERCENT / 100;",
+   "after": "return subtotal / PERCENT / 100;",
+   "status": "ran",
+   "failed": [
+    "DiscountServiceTest.discountIsTenPercent",
+    "DiscountServiceTest.discountStartsAtTheLimit",
+    "OrderServiceTest.largeOrderGetsADiscount",
+    "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax"
+   ],
+   "picked": {
+    "CodeRipple": [
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping"
+    ],
+    "Name rule": [
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit"
+    ],
+    "Gemini": [
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax"
+    ],
+    "Run all tests": [
+     "CartTest.cartWithAProductIsNotEmpty",
+     "CartTest.newCartIsEmpty",
+     "CartTest.subtotalAddsAllPrices",
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit",
+     "ShippingServiceTest.smallOrderPaysShipping",
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.noTaxOnZero",
+     "TaxServiceTest.taxIsTenPercent"
+    ]
+   },
+   "invented": []
+  },
+  {
+   "id": 9,
+   "rule": "add 1 to a number",
+   "class": "DiscountService",
+   "file": "src/main/java/shop/DiscountService.java",
+   "line": 9,
+   "before": "return subtotal * PERCENT / 100;",
+   "after": "return subtotal * PERCENT / 101;",
+   "status": "ran",
+   "failed": [
+    "DiscountServiceTest.discountIsTenPercent",
+    "DiscountServiceTest.discountStartsAtTheLimit",
+    "OrderServiceTest.largeOrderGetsADiscount",
+    "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax"
+   ],
+   "picked": {
+    "CodeRipple": [
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping"
+    ],
+    "Name rule": [
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit"
+    ],
+    "Gemini": [
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax"
+    ],
+    "Run all tests": [
+     "CartTest.cartWithAProductIsNotEmpty",
+     "CartTest.newCartIsEmpty",
+     "CartTest.subtotalAddsAllPrices",
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit",
+     "ShippingServiceTest.smallOrderPaysShipping",
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.noTaxOnZero",
+     "TaxServiceTest.taxIsTenPercent"
+    ]
+   },
+   "invented": []
+  },
+  {
+   "id": 10,
+   "rule": "add 1 to a number",
+   "class": "DiscountService",
+   "file": "src/main/java/shop/DiscountService.java",
+   "line": 11,
+   "before": "return 0;",
+   "after": "return 1;",
+   "status": "ran",
+   "failed": [
+    "DiscountServiceTest.noDiscountForSmallOrder",
+    "DiscountServiceTest.noDiscountJustBelowTheLimit",
+    "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+    "PriceCalculatorTest.mediumOrderShipsFree",
+    "PriceCalculatorTest.smallOrderAddsTaxAndShipping"
+   ],
+   "picked": {
+    "CodeRipple": [
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping"
+    ],
+    "Name rule": [
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit"
+    ],
+    "Gemini": [
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit"
+    ],
+    "Run all tests": [
+     "CartTest.cartWithAProductIsNotEmpty",
+     "CartTest.newCartIsEmpty",
+     "CartTest.subtotalAddsAllPrices",
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit",
+     "ShippingServiceTest.smallOrderPaysShipping",
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.noTaxOnZero",
+     "TaxServiceTest.taxIsTenPercent"
+    ]
+   },
+   "invented": []
+  },
+  {
+   "id": 11,
+   "rule": "swap operator",
+   "class": "PriceCalculator",
+   "file": "src/main/java/shop/PriceCalculator.java",
+   "line": 11,
+   "before": "int discounted = subtotal - discount;",
+   "after": "int discounted = subtotal + discount;",
+   "status": "ran",
+   "failed": [
+    "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax"
+   ],
+   "picked": {
+    "CodeRipple": [
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping"
+    ],
+    "Name rule": [
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping"
+    ],
+    "Gemini": [
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax"
+    ],
+    "Run all tests": [
+     "CartTest.cartWithAProductIsNotEmpty",
+     "CartTest.newCartIsEmpty",
+     "CartTest.subtotalAddsAllPrices",
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit",
+     "ShippingServiceTest.smallOrderPaysShipping",
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.noTaxOnZero",
+     "TaxServiceTest.taxIsTenPercent"
+    ]
+   },
+   "invented": []
+  },
+  {
+   "id": 12,
+   "rule": "swap operator",
+   "class": "PriceCalculator",
+   "file": "src/main/java/shop/PriceCalculator.java",
+   "line": 14,
+   "before": "int total = discounted + tax + shipping;",
+   "after": "int total = discounted + tax - shipping;",
+   "status": "ran",
+   "failed": [
+    "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+    "PriceCalculatorTest.smallOrderAddsTaxAndShipping"
+   ],
+   "picked": {
+    "CodeRipple": [
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping"
+    ],
+    "Name rule": [
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping"
+    ],
+    "Gemini": [
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping"
+    ],
+    "Run all tests": [
+     "CartTest.cartWithAProductIsNotEmpty",
+     "CartTest.newCartIsEmpty",
+     "CartTest.subtotalAddsAllPrices",
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit",
+     "ShippingServiceTest.smallOrderPaysShipping",
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.noTaxOnZero",
+     "TaxServiceTest.taxIsTenPercent"
+    ]
+   },
+   "invented": []
+  },
+  {
+   "id": 13,
+   "rule": "swap operator",
+   "class": "PriceCalculator",
+   "file": "src/main/java/shop/PriceCalculator.java",
+   "line": 14,
+   "before": "int total = discounted + tax + shipping;",
+   "after": "int total = discounted - tax + shipping;",
+   "status": "ran",
+   "failed": [
+    "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+    "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+    "PriceCalculatorTest.mediumOrderShipsFree",
+    "PriceCalculatorTest.smallOrderAddsTaxAndShipping"
+   ],
+   "picked": {
+    "CodeRipple": [
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping"
+    ],
+    "Name rule": [
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping"
+    ],
+    "Gemini": [
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping"
+    ],
+    "Run all tests": [
+     "CartTest.cartWithAProductIsNotEmpty",
+     "CartTest.newCartIsEmpty",
+     "CartTest.subtotalAddsAllPrices",
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit",
+     "ShippingServiceTest.smallOrderPaysShipping",
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.noTaxOnZero",
+     "TaxServiceTest.taxIsTenPercent"
+    ]
+   },
+   "invented": []
+  },
+  {
+   "id": 14,
+   "rule": "add 1 to a number",
+   "class": "ShippingService",
+   "file": "src/main/java/shop/ShippingService.java",
+   "line": 4,
+   "before": "private static final int FREE_FROM = 5000;",
+   "after": "private static final int FREE_FROM = 5001;",
+   "status": "ran",
+   "failed": [
+    "ShippingServiceTest.shippingIsFreeAtTheLimit"
+   ],
+   "picked": {
+    "CodeRipple": [
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit",
+     "ShippingServiceTest.smallOrderPaysShipping"
+    ],
+    "Name rule": [
+     "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit",
+     "ShippingServiceTest.smallOrderPaysShipping"
+    ],
+    "Gemini": [
+     "ShippingServiceTest.shippingIsFreeAtTheLimit"
+    ],
+    "Run all tests": [
+     "CartTest.cartWithAProductIsNotEmpty",
+     "CartTest.newCartIsEmpty",
+     "CartTest.subtotalAddsAllPrices",
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit",
+     "ShippingServiceTest.smallOrderPaysShipping",
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.noTaxOnZero",
+     "TaxServiceTest.taxIsTenPercent"
+    ]
+   },
+   "invented": []
+  },
+  {
+   "id": 15,
+   "rule": "add 1 to a number",
+   "class": "ShippingService",
+   "file": "src/main/java/shop/ShippingService.java",
+   "line": 5,
+   "before": "private static final int FEE = 500;",
+   "after": "private static final int FEE = 501;",
+   "status": "ran",
+   "failed": [
+    "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+    "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+    "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+    "ShippingServiceTest.smallOrderPaysShipping"
+   ],
+   "picked": {
+    "CodeRipple": [
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit",
+     "ShippingServiceTest.smallOrderPaysShipping"
+    ],
+    "Name rule": [
+     "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit",
+     "ShippingServiceTest.smallOrderPaysShipping"
+    ],
+    "Gemini": [
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping"
+    ],
+    "Run all tests": [
+     "CartTest.cartWithAProductIsNotEmpty",
+     "CartTest.newCartIsEmpty",
+     "CartTest.subtotalAddsAllPrices",
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit",
+     "ShippingServiceTest.smallOrderPaysShipping",
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.noTaxOnZero",
+     "TaxServiceTest.taxIsTenPercent"
+    ]
+   },
+   "invented": []
+  },
+  {
+   "id": 16,
+   "rule": "swap operator",
+   "class": "ShippingService",
+   "file": "src/main/java/shop/ShippingService.java",
+   "line": 8,
+   "before": "if (amount >= FREE_FROM) {",
+   "after": "if (amount > FREE_FROM) {",
+   "status": "ran",
+   "failed": [
+    "ShippingServiceTest.shippingIsFreeAtTheLimit"
+   ],
+   "picked": {
+    "CodeRipple": [
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit",
+     "ShippingServiceTest.smallOrderPaysShipping"
+    ],
+    "Name rule": [
+     "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit",
+     "ShippingServiceTest.smallOrderPaysShipping"
+    ],
+    "Gemini": [
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit"
+    ],
+    "Run all tests": [
+     "CartTest.cartWithAProductIsNotEmpty",
+     "CartTest.newCartIsEmpty",
+     "CartTest.subtotalAddsAllPrices",
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit",
+     "ShippingServiceTest.smallOrderPaysShipping",
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.noTaxOnZero",
+     "TaxServiceTest.taxIsTenPercent"
+    ]
+   },
+   "invented": []
+  },
+  {
+   "id": 17,
+   "rule": "add 1 to a number",
+   "class": "ShippingService",
+   "file": "src/main/java/shop/ShippingService.java",
+   "line": 9,
+   "before": "return 0;",
+   "after": "return 1;",
+   "status": "ran",
+   "failed": [
+    "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+    "PriceCalculatorTest.mediumOrderShipsFree",
+    "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+    "ShippingServiceTest.shippingIsFreeAtTheLimit"
+   ],
+   "picked": {
+    "CodeRipple": [
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit",
+     "ShippingServiceTest.smallOrderPaysShipping"
+    ],
+    "Name rule": [
+     "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit",
+     "ShippingServiceTest.smallOrderPaysShipping"
+    ],
+    "Gemini": [
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit"
+    ],
+    "Run all tests": [
+     "CartTest.cartWithAProductIsNotEmpty",
+     "CartTest.newCartIsEmpty",
+     "CartTest.subtotalAddsAllPrices",
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit",
+     "ShippingServiceTest.smallOrderPaysShipping",
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.noTaxOnZero",
+     "TaxServiceTest.taxIsTenPercent"
+    ]
+   },
+   "invented": []
+  },
+  {
+   "id": 18,
+   "rule": "add 1 to a number",
+   "class": "TaxService",
+   "file": "src/main/java/shop/TaxService.java",
+   "line": 4,
+   "before": "private static final int PERCENT = 10;",
+   "after": "private static final int PERCENT = 11;",
+   "status": "ran",
+   "failed": [
+    "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+    "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+    "PriceCalculatorTest.mediumOrderShipsFree",
+    "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+    "TaxServiceTest.fractionOfAYenIsDropped",
+    "TaxServiceTest.taxIsTenPercent"
+   ],
+   "picked": {
+    "CodeRipple": [
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.noTaxOnZero",
+     "TaxServiceTest.taxIsTenPercent"
+    ],
+    "Name rule": [
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.noTaxOnZero",
+     "TaxServiceTest.taxIsTenPercent"
+    ],
+    "Gemini": [
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "TaxServiceTest.taxIsTenPercent"
+    ],
+    "Run all tests": [
+     "CartTest.cartWithAProductIsNotEmpty",
+     "CartTest.newCartIsEmpty",
+     "CartTest.subtotalAddsAllPrices",
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit",
+     "ShippingServiceTest.smallOrderPaysShipping",
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.noTaxOnZero",
+     "TaxServiceTest.taxIsTenPercent"
+    ]
+   },
+   "invented": []
+  },
+  {
+   "id": 19,
+   "rule": "swap operator",
+   "class": "TaxService",
+   "file": "src/main/java/shop/TaxService.java",
+   "line": 8,
+   "before": "return amount * PERCENT / 100;",
+   "after": "return amount * PERCENT * 100;",
+   "status": "ran",
+   "failed": [
+    "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+    "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+    "PriceCalculatorTest.mediumOrderShipsFree",
+    "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+    "TaxServiceTest.fractionOfAYenIsDropped",
+    "TaxServiceTest.taxIsTenPercent"
+   ],
+   "picked": {
+    "CodeRipple": [
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.noTaxOnZero",
+     "TaxServiceTest.taxIsTenPercent"
+    ],
+    "Name rule": [
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.noTaxOnZero",
+     "TaxServiceTest.taxIsTenPercent"
+    ],
+    "Gemini": [
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.taxIsTenPercent"
+    ],
+    "Run all tests": [
+     "CartTest.cartWithAProductIsNotEmpty",
+     "CartTest.newCartIsEmpty",
+     "CartTest.subtotalAddsAllPrices",
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit",
+     "ShippingServiceTest.smallOrderPaysShipping",
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.noTaxOnZero",
+     "TaxServiceTest.taxIsTenPercent"
+    ]
+   },
+   "invented": []
+  },
+  {
+   "id": 20,
+   "rule": "swap operator",
+   "class": "TaxService",
+   "file": "src/main/java/shop/TaxService.java",
+   "line": 8,
+   "before": "return amount * PERCENT / 100;",
+   "after": "return amount / PERCENT / 100;",
+   "status": "ran",
+   "failed": [
+    "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+    "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+    "PriceCalculatorTest.mediumOrderShipsFree",
+    "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+    "TaxServiceTest.fractionOfAYenIsDropped",
+    "TaxServiceTest.taxIsTenPercent"
+   ],
+   "picked": {
+    "CodeRipple": [
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.noTaxOnZero",
+     "TaxServiceTest.taxIsTenPercent"
+    ],
+    "Name rule": [
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.noTaxOnZero",
+     "TaxServiceTest.taxIsTenPercent"
+    ],
+    "Gemini": [
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.taxIsTenPercent"
+    ],
+    "Run all tests": [
+     "CartTest.cartWithAProductIsNotEmpty",
+     "CartTest.newCartIsEmpty",
+     "CartTest.subtotalAddsAllPrices",
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit",
+     "ShippingServiceTest.smallOrderPaysShipping",
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.noTaxOnZero",
+     "TaxServiceTest.taxIsTenPercent"
+    ]
+   },
+   "invented": []
+  },
+  {
+   "id": 21,
+   "rule": "add 1 to a number",
+   "class": "TaxService",
+   "file": "src/main/java/shop/TaxService.java",
+   "line": 8,
+   "before": "return amount * PERCENT / 100;",
+   "after": "return amount * PERCENT / 101;",
+   "status": "ran",
+   "failed": [
+    "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+    "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+    "PriceCalculatorTest.mediumOrderShipsFree",
+    "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+    "TaxServiceTest.taxIsTenPercent"
+   ],
+   "picked": {
+    "CodeRipple": [
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.noTaxOnZero",
+     "TaxServiceTest.taxIsTenPercent"
+    ],
+    "Name rule": [
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.noTaxOnZero",
+     "TaxServiceTest.taxIsTenPercent"
+    ],
+    "Gemini": [
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.taxIsTenPercent"
+    ],
+    "Run all tests": [
+     "CartTest.cartWithAProductIsNotEmpty",
+     "CartTest.newCartIsEmpty",
+     "CartTest.subtotalAddsAllPrices",
+     "DiscountServiceTest.discountIsTenPercent",
+     "DiscountServiceTest.discountStartsAtTheLimit",
+     "DiscountServiceTest.noDiscountForSmallOrder",
+     "DiscountServiceTest.noDiscountJustBelowTheLimit",
+     "OrderServiceTest.emptyCartIsRejected",
+     "OrderServiceTest.largeOrderGetsADiscount",
+     "OrderServiceTest.orderTotalIncludesTaxAndShipping",
+     "PriceCalculatorTest.largeOrderIsDiscountedBeforeTax",
+     "PriceCalculatorTest.mediumOrderShipsFree",
+     "PriceCalculatorTest.receiptKeepsTheSubtotal",
+     "PriceCalculatorTest.smallOrderAddsTaxAndShipping",
+     "ShippingServiceTest.shippingIsChargedJustBelowTheLimit",
+     "ShippingServiceTest.shippingIsFreeAboveTheLimit",
+     "ShippingServiceTest.shippingIsFreeAtTheLimit",
+     "ShippingServiceTest.smallOrderPaysShipping",
+     "TaxServiceTest.fractionOfAYenIsDropped",
+     "TaxServiceTest.noTaxOnZero",
+     "TaxServiceTest.taxIsTenPercent"
+    ]
+   },
+   "invented": []
+  }
+ ]
+}

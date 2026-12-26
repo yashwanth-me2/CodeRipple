@@ -1,0 +1,107 @@
+{
+ "6680083ab1920080da8d431039ddbb4efc7a96a56cfd7e77b3c49ec936c9c763": {
+  "model": "gemini-3.5-flash-lite",
+  "date": "2026-12-26",
+  "reply": "[\n  \"CartTest.cartWithAProductIsNotEmpty\",\n  \"CartTest.subtotalAddsAllPrices\",\n  \"OrderServiceTest.orderTotalIncludesTaxAndShipping\",\n  \"OrderServiceTest.largeOrderGetsADiscount\"\n]"
+ },
+ "09e317ed2da7dd528a9873a53d5fafc1a95e6c7f186304bc3f0cd866c7889ff5": {
+  "model": "gemini-3.5-flash-lite",
+  "date": "2026-12-26",
+  "reply": "[\n  \"CartTest.subtotalAddsAllPrices\",\n  \"OrderServiceTest.orderTotalIncludesTaxAndShipping\",\n  \"OrderServiceTest.largeOrderGetsADiscount\",\n  \"PriceCalculatorTest.smallOrderAddsTaxAndShipping\",\n  \"PriceCalculatorTest.mediumOrderShipsFree\",\n  \"PriceCalculatorTest.largeOrderIsDiscountedBeforeTax\",\n  \"PriceCalculatorTest.receiptKeepsTheSubtotal\"\n]"
+ },
+ "a48fa1e86b7de280113beddf713d1d20d597996790e55a13cd6e0603887b18ce": {
+  "model": "gemini-3.5-flash-lite",
+  "date": "2026-12-26",
+  "reply": "[\n  \"CartTest.subtotalAddsAllPrices\",\n  \"OrderServiceTest.orderTotalIncludesTaxAndShipping\",\n  \"OrderServiceTest.largeOrderGetsADiscount\",\n  \"PriceCalculatorTest.smallOrderAddsTaxAndShipping\",\n  \"PriceCalculatorTest.mediumOrderShipsFree\",\n  \"PriceCalculatorTest.largeOrderIsDiscountedBeforeTax\",\n  \"PriceCalculatorTest.receiptKeepsTheSubtotal\"\n]"
+ },
+ "766bd72a9c192c538a15536e2a23b03945802294e1b6bd7ff24df75495a26bd9": {
+  "model": "gemini-3.5-flash-lite",
+  "date": "2026-12-26",
+  "reply": "```json\n[\n  \"DiscountServiceTest.discountStartsAtTheLimit\"\n]\n```"
+ },
+ "270bde08cf25b8e882e25b94f633003c82377b3d7371248f7795aad189720d9a": {
+  "model": "gemini-3.5-flash-lite",
+  "date": "2026-12-26",
+  "reply": "[\n  \"DiscountServiceTest.discountIsTenPercent\",\n  \"OrderServiceTest.largeOrderGetsADiscount\",\n  \"PriceCalculatorTest.largeOrderIsDiscountedBeforeTax\"\n]"
+ },
+ "01adf7ccac4a9266fa295a0ed274544b1107dcb8c6b2286d989c554204172d71": {
+  "model": "gemini-3.5-flash-lite",
+  "date": "2026-12-26",
+  "reply": "[\n  \"DiscountServiceTest.discountStartsAtTheLimit\",\n  \"OrderServiceTest.largeOrderGetsADiscount\"\n]"
+ },
+ "064014e6d83c6610fe64e06e1b7470694e93e65a4449752413a90f926fca6b17": {
+  "model": "gemini-3.5-flash-lite",
+  "date": "2026-12-26",
+  "reply": "[\n  \"DiscountServiceTest.discountStartsAtTheLimit\",\n  \"DiscountServiceTest.discountIsTenPercent\",\n  \"OrderServiceTest.largeOrderGetsADiscount\",\n  \"PriceCalculatorTest.largeOrderIsDiscountedBeforeTax\"\n]"
+ },
+ "35a063594c4fffad49c2e20aeb09ea7be954c2171fe6fbf4615480e620027606": {
+  "model": "gemini-3.5-flash-lite",
+  "date": "2026-12-26",
+  "reply": "[\n  \"DiscountServiceTest.discountStartsAtTheLimit\",\n  \"DiscountServiceTest.discountIsTenPercent\",\n  \"OrderServiceTest.largeOrderGetsADiscount\",\n  \"PriceCalculatorTest.largeOrderIsDiscountedBeforeTax\"\n]"
+ },
+ "f867d85a7438eb2b63b69b17d2ae4f601eb75f9c053f336413f5ec833f02f3c8": {
+  "model": "gemini-3.5-flash-lite",
+  "date": "2026-12-26",
+  "reply": "```json\n[\n  \"DiscountServiceTest.discountStartsAtTheLimit\",\n  \"DiscountServiceTest.discountIsTenPercent\",\n  \"OrderServiceTest.largeOrderGetsADiscount\",\n  \"PriceCalculatorTest.largeOrderIsDiscountedBeforeTax\"\n]\n```"
+ },
+ "a5453e9e7dfef2eb0e4c30ce3605793f843200f4fce2af09181667efeb9b3c43": {
+  "model": "gemini-3.5-flash-lite",
+  "date": "2026-12-26",
+  "reply": "```json\n[\n  \"DiscountServiceTest.noDiscountForSmallOrder\",\n  \"DiscountServiceTest.noDiscountJustBelowTheLimit\"\n]\n```"
+ },
+ "d6c290b663b426b83efb54c111ec2f43d557f68408d7cd10f7b79352b06dbba9": {
+  "model": "gemini-3.5-flash-lite",
+  "date": "2026-12-26",
+  "reply": "[\n  \"PriceCalculatorTest.largeOrderIsDiscountedBeforeTax\"\n]"
+ },
+ "b9f92195e8fd64eafa166165c7b40624847551c24387c54d09d2ee7431d3a6b8": {
+  "model": "gemini-3.5-flash-lite",
+  "date": "2026-12-26",
+  "reply": "```json\n[\n  \"PriceCalculatorTest.smallOrderAddsTaxAndShipping\",\n  \"PriceCalculatorTest.mediumOrderShipsFree\",\n  \"PriceCalculatorTest.largeOrderIsDiscountedBeforeTax\",\n  \"OrderServiceTest.orderTotalIncludesTaxAndShipping\"\n]\n```"
+ },
+ "f0d5c3b1b610e9abf5404a0e0720d33534c97d45e503c023940833cba10d29cc": {
+  "model": "gemini-3.5-flash-lite",
+  "date": "2026-12-26",
+  "reply": "```json\n[\n  \"PriceCalculatorTest.smallOrderAddsTaxAndShipping\",\n  \"PriceCalculatorTest.mediumOrderShipsFree\",\n  \"PriceCalculatorTest.largeOrderIsDiscountedBeforeTax\",\n  \"OrderServiceTest.orderTotalIncludesTaxAndShipping\"\n]\n```"
+ },
+ "3ab3afd27930d6f267bc3ef81ff9047e21b1372bff707af69e2a4f9bc1f8c0d6": {
+  "model": "gemini-3.5-flash-lite",
+  "date": "2026-12-26",
+  "reply": "```json\n[\n  \"ShippingServiceTest.shippingIsFreeAtTheLimit\"\n]\n```"
+ },
+ "c4dbc54c410ddc6c8251db5d59b881d6b286e700aced58bf51f63e46bab180cc": {
+  "model": "gemini-3.5-flash-lite",
+  "date": "2026-12-26",
+  "reply": "[\n  \"OrderServiceTest.orderTotalIncludesTaxAndShipping\",\n  \"PriceCalculatorTest.smallOrderAddsTaxAndShipping\"\n]"
+ },
+ "5f5cc34f77ebb06860cd2ad7d516c452258725f62394ee5637899bb75320e7b0": {
+  "model": "gemini-3.5-flash-lite",
+  "date": "2026-12-26",
+  "reply": "```json\n[\n  \"ShippingServiceTest.shippingIsFreeAtTheLimit\",\n  \"PriceCalculatorTest.mediumOrderShipsFree\"\n]\n```"
+ },
+ "7d706306cc04b3ea735fd213e0e0c0656e46389808873ac7b344bcd87702a6f5": {
+  "model": "gemini-3.5-flash-lite",
+  "date": "2026-12-26",
+  "reply": "[\n  \"PriceCalculatorTest.smallOrderAddsTaxAndShipping\",\n  \"PriceCalculatorTest.mediumOrderShipsFree\",\n  \"PriceCalculatorTest.largeOrderIsDiscountedBeforeTax\",\n  \"ShippingServiceTest.shippingIsFreeAtTheLimit\",\n  \"ShippingServiceTest.shippingIsFreeAboveTheLimit\",\n  \"OrderServiceTest.orderTotalIncludesTaxAndShipping\"\n]"
+ },
+ "efe569fdcad72565c30e4ac5502cf2e03eb3c1690b58c87cd0b8e7fce350b1c4": {
+  "model": "gemini-3.5-flash-lite",
+  "date": "2026-12-26",
+  "reply": "```json\n[\n  \"OrderServiceTest.orderTotalIncludesTaxAndShipping\",\n  \"PriceCalculatorTest.smallOrderAddsTaxAndShipping\",\n  \"PriceCalculatorTest.mediumOrderShipsFree\",\n  \"PriceCalculatorTest.largeOrderIsDiscountedBeforeTax\",\n  \"TaxServiceTest.taxIsTenPercent\"\n]\n```"
+ },
+ "476a4ae24b8dfa5804de605bbef8e9e0c33057891349eb3b3bc05d8d0ad91edb": {
+  "model": "gemini-3.5-flash-lite",
+  "date": "2026-12-26",
+  "reply": "```json\n[\n  \"TaxServiceTest.taxIsTenPercent\",\n  \"TaxServiceTest.fractionOfAYenIsDropped\",\n  \"PriceCalculatorTest.smallOrderAddsTaxAndShipping\",\n  \"PriceCalculatorTest.mediumOrderShipsFree\",\n  \"PriceCalculatorTest.largeOrderIsDiscountedBeforeTax\",\n  \"OrderServiceTest.orderTotalIncludesTaxAndShipping\"\n]\n```"
+ },
+ "e5fbd4cf283057ff927273b8cb30a6ae821c311cecd83afed3b93b336672ac2f": {
+  "model": "gemini-3.5-flash-lite",
+  "date": "2026-12-26",
+  "reply": "[\n  \"OrderServiceTest.orderTotalIncludesTaxAndShipping\",\n  \"PriceCalculatorTest.smallOrderAddsTaxAndShipping\",\n  \"PriceCalculatorTest.mediumOrderShipsFree\",\n  \"PriceCalculatorTest.largeOrderIsDiscountedBeforeTax\",\n  \"TaxServiceTest.taxIsTenPercent\",\n  \"TaxServiceTest.fractionOfAYenIsDropped\"\n]"
+ },
+ "01d59fe42ff9844036bc44d1fd8346cb6950e79abf1511bff74c66af9b1910ba": {
+  "model": "gemini-3.5-flash-lite",
+  "date": "2026-12-26",
+  "reply": "```json\n[\n  \"TaxServiceTest.taxIsTenPercent\",\n  \"TaxServiceTest.fractionOfAYenIsDropped\",\n  \"PriceCalculatorTest.smallOrderAddsTaxAndShipping\",\n  \"PriceCalculatorTest.mediumOrderShipsFree\",\n  \"PriceCalculatorTest.largeOrderIsDiscountedBeforeTax\",\n  \"OrderServiceTest.orderTotalIncludesTaxAndShipping\"\n]\n```"
+ }
+}
