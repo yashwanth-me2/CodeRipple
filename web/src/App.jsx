@@ -81,7 +81,7 @@ function Result({ result, diff }) {
 
       <h2>2. The ripple</h2>
       {ripple.methods.length + ripple.test_classes.length > 0
-        ? <Ripple ripple={ripple} />
+        ? <><Ripple ripple={ripple} /><ColourKey /></>
         : <p>Nothing to show.</p>}
 
       <h2>3. Affected code</h2>
@@ -93,6 +93,17 @@ function Result({ result, diff }) {
       <h2>4. Tests to run ({tests.length} of {total_tests})</h2>
       <List items={tests} />
     </>
+  )
+}
+
+// The words matter too: colour alone does not work for everyone.
+function ColourKey() {
+  return (
+    <ul className="key">
+      <li className="changed">Red = changed</li>
+      <li className="affected">Orange = affected</li>
+      <li className="test">Green = tests to run</li>
+    </ul>
   )
 }
 

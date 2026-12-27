@@ -128,6 +128,42 @@ li,
   stroke: #16a34a;
 }
 
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+/* A small square in the same colours as the boxes. */
+.key li::before {
+  content: '';
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: 0.4rem;
+  border: 1.5px solid;
+  border-radius: 3px;
+}
+
+.key .changed::before {
+  background: #dc262622;
+  border-color: #dc2626;
+}
+
+.key .affected::before {
+  background: #d9770622;
+  border-color: #d97706;
+}
+
+.key .test::before {
+  background: #16a34a22;
+  border-color: #16a34a;
+}
+
 .arrow {
   fill: none;
   stroke: var(--line);

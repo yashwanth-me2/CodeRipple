@@ -1,5 +1,7 @@
 # CodeRipple
 
+**Try it live: https://coderipple-rc05.onrender.com** (the first load can take about a minute, because the free server sleeps when nobody is using it).
+
 One small change can ripple through the whole code. CodeRipple shows where it goes and which tests to run.
 
 ## The problem
