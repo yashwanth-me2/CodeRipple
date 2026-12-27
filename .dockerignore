@@ -1,0 +1,11 @@
+# Nothing goes into the image unless it is allowed here, so private files cannot slip in.
+*
+!api
+!engine
+!demo-app/src
+!web
+
+# Built on the Mac, so not usable in the Linux image.
+web/node_modules
+web/dist
+**/__pycache__

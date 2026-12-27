@@ -49,6 +49,19 @@ Start the server, then open http://127.0.0.1:8000. Press Ctrl+C to stop it.
 
 Choose a sample change or paste your own diff of the demo app. Red is changed code, orange is code that calls it, and green is test classes with the number of tests to run.
 
+## Run with Docker or deploy
+The `Dockerfile` builds the page and runs the server. The image needs no Java or Maven, because the app only reads the Java files.
+
+```bash
+docker build -t coderipple .
+```
+
+```bash
+docker run --rm -p 8000:10000 coderipple
+```
+
+Then open http://127.0.0.1:8000. To put it online, create a Docker web service from this repository on a host such as [Render](https://render.com). The server listens on the `PORT` the host gives it. For Gemini summaries, set `AI_API_KEY` in the host's environment settings, never in a file in the repository.
+
 ## Use the command line
 ```bash
 .venv/bin/python -m engine.cli demo-app engine/samples/tax.diff
